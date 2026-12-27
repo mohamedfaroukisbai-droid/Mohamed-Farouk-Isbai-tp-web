@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dar Zitouna – Cuisine tunisienne</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <header class="entete">
+    <div class="entete__barre">
+      <a class="logo" href="#accueil">Dar Zitouna</a>
+
+      <!-- Bouton hamburger : visible seulement sur mobile -->
+      <button class="burger" id="btn-burger" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="burger__texte">Menu</span>
+        <span class="burger__traits" aria-hidden="true"></span>
+      </button>
+
+      <nav class="menu" id="menu" aria-label="Navigation principale">
+        <ul class="menu__liste">
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#carte">La carte</a></li>
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#reservation">Réservation</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Accueil -->
+    <section class="accueil" id="accueil" aria-labelledby="titre-accueil">
+      <h1 id="titre-accueil">Dar Zitouna</h1>
+      <p class="accueil__slogan">La cuisine tunisienne de la maison, préparée chaque jour.</p>
+      <div class="accueil__actions">
+        <a class="btn" href="#carte">Voir la carte</a>
+        <a class="btn btn--clair" href="#reservation">Réserver une table</a>
+      </div>
+    </section>
+
+    <!-- Carte des plats -->
+    <section class="section" id="carte" aria-labelledby="titre-carte">
+      <h2 id="titre-carte">La carte</h2>
+      <div class="plats">
+
+        <article class="plat">
+          <img src="images/couscous.jpg" alt="Assiette de couscous aux légumes et à l'agneau" width="400" height="300">
+          <div class="plat__texte">
+            <h3>Couscous à l'agneau</h3>
+            <p>Semoule fine, légumes de saison, pois chiches et viande d'agneau mijotée.</p>
+            <p class="plat__prix">18 DT</p>
+          </div>
+        </article>
+
+        <article class="plat">
+          <img src="images/brik.jpg" alt="Brik à l'œuf, persil et oignon rouge, avec un quartier de citron" width="400" height="300">
+          <div class="plat__texte">
+            <h3>Brik à l'œuf</h3>
+            <p>Feuille croustillante, œuf, persil et câpres, servi avec du citron.</p>
+            <p class="plat__prix">6 DT</p>
+          </div>
+        </article>
+
+        <article class="plat">
+          <img src="images/lablabi.jpg" alt="Bol de lablabi aux pois chiches, thon, œuf et piments" width="400" height="300">
+          <div class="plat__texte">
+            <h3>Lablabi</h3>
+            <p>Soupe de pois chiches à l'ail et au cumin, pain, œuf et harissa.</p>
+            <p class="plat__prix">8 DT</p>
+          </div>
+        </article>
+
+        <article class="plat">
+          <img src="images/ojja.jpg" alt="Poêle d'ojja aux merguez et aux œufs" width="400" height="300">
+          <div class="plat__texte">
+            <h3>Ojja merguez</h3>
+            <p>Sauce tomate épicée, merguez maison et œufs cuits à la poêle.</p>
+            <p class="plat__prix">14 DT</p>
+          </div>
+        </article>
+
+        <article class="plat">
+          <img src="images/mechouia.jpg" alt="Salade méchouia au thon et aux olives" width="400" height="300">
+          <div class="plat__texte">
+            <h3>Salade méchouia</h3>
+            <p>Poivrons et tomates grillés, thon, olives et œuf dur.</p>
+            <p class="plat__prix">9 DT</p>
+          </div>
+        </article>
+
+        <article class="plat">
+          <img src="images/makroud.jpg" alt="Makrouds aux dattes dans des caissettes en papier" width="400" height="300">
+          <div class="plat__texte">
+            <h3>Makroud aux dattes</h3>
+            <p>Pâtisserie de semoule fourrée aux dattes et nappée de miel.</p>
+            <p class="plat__prix">5 DT</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- À propos -->
+    <section class="section section--alt" id="apropos" aria-labelledby="titre-apropos">
+      <h2 id="titre-apropos">À propos</h2>
+      <p>
+        Dar Zitouna est un restaurant imaginaire, créé pour ce travail pratique. Sa cuisine
+        s'inspire des recettes de famille tunisiennes : des produits frais, des épices
+        préparées sur place et des plats qui prennent le temps de mijoter.
+      </p>
+      <p>
+        L'ambiance est celle d'une maison de la médina, avec ses carreaux bleus et blancs
+        et sa petite cour intérieure.
+      </p>
+    </section>
+
+    <!-- Réservation : validation faite par le JavaScript (novalidate) -->
+    <section class="section" id="reservation" aria-labelledby="titre-reservation">
+      <h2 id="titre-reservation">Réserver une table</h2>
+      <form class="formulaire" id="form-reservation" novalidate>
+        <div class="champ">
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" name="nom" autocomplete="name" aria-describedby="erreur-nom">
+          <p class="erreur" id="erreur-nom"></p>
+        </div>
+        <div class="champ">
+          <label for="date">Date</label>
+          <input type="date" id="date" name="date" aria-describedby="erreur-date">
+          <p class="erreur" id="erreur-date"></p>
+        </div>
+        <div class="champ">
+          <label for="personnes">Nombre de personnes</label>
+          <input type="number" id="personnes" name="personnes" min="1" max="20" inputmode="numeric" aria-describedby="erreur-personnes">
+          <p class="erreur" id="erreur-personnes"></p>
+        </div>
+        <button class="btn btn--plein" type="submit">Réserver</button>
+        <p class="confirmation" id="confirmation" role="status"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <div class="pied__colonnes">
+      <section aria-labelledby="titre-horaires">
+        <h2 id="titre-horaires">Horaires</h2>
+        <p>Mardi au dimanche : 12h00 – 23h00</p>
+        <p>Lundi : fermé</p>
+      </section>
+      <section aria-labelledby="titre-coordonnees">
+        <h2 id="titre-coordonnees">Coordonnées</h2>
+        <p>12 rue de la Médina, Tunis</p>
+        <p>Téléphone : +216 71 000 000</p>
+      </section>
+    </div>
+    <p class="pied__bas">Restaurant imaginaire, TP Programmation Web – ESEN La Manouba. <a href="../index.html">Retour à l'accueil</a></p>
+  </footer>
+
+</body>
+</html>

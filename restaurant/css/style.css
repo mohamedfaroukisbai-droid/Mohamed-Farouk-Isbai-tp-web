@@ -1,0 +1,400 @@
+/* ==========================================================
+   Restaurant Dar Zitouna : feuille de style
+   Palette : bleu de la médina, blanc et ocre
+   ========================================================== */
+
+:root {
+  --bleu: #1d4e89;
+  --bleu-profond: #0f2c4d;
+  --bleu-pale: #eaf1f8;
+  --ocre: #d9a441;
+  --texte: #1b2430;
+  --texte-doux: #4a5a6e;
+  --blanc: #ffffff;
+  --bordure: #c9d6e4;
+  --erreur: #b3402a;
+  --succes: #1f7a4d;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem; /* le menu fixe ne cache pas les titres */
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--texte);
+  background-color: var(--blanc);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--ocre);
+  outline-offset: 3px;
+}
+
+/* ---------- En-tête et navigation ---------- */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  color: var(--blanc);
+  background-color: var(--bleu-profond);
+}
+
+.entete__barre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 70rem;
+  padding: 0.6rem 1rem;
+  margin: 0 auto;
+}
+
+.logo {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ocre);
+  text-decoration: none;
+}
+
+/* Bouton hamburger (mobile) */
+.burger {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+  color: var(--blanc);
+  cursor: pointer;
+  background: transparent;
+  border: 2px solid var(--blanc);
+  border-radius: 0.5rem;
+}
+
+/* Les trois traits sont dessinés avec une ligne et deux ombres */
+.burger__traits {
+  display: block;
+  width: 1.4rem;
+  height: 3px;
+  background-color: currentColor;
+  box-shadow: 0 -7px 0 currentColor, 0 7px 0 currentColor;
+}
+
+/* Menu : caché sur mobile, affiché quand la classe menu--ouvert est ajoutée par le JavaScript */
+.menu {
+  display: none;
+  width: 100%;
+}
+
+.menu--ouvert {
+  display: block;
+}
+
+.menu__liste {
+  padding: 0.5rem 0 0;
+  margin: 0;
+  list-style: none;
+}
+
+.menu__liste a {
+  display: block;
+  padding: 0.6rem 0;
+  color: var(--blanc);
+  text-decoration: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.menu__liste a:hover {
+  color: var(--ocre);
+}
+
+/* ---------- Accueil ---------- */
+.accueil {
+  padding: 4rem 1rem;
+  color: var(--blanc);
+  text-align: center;
+  background-color: var(--bleu);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.05) 0,
+    rgba(255, 255, 255, 0.05) 2px,
+    transparent 2px,
+    transparent 22px
+  );
+}
+
+.accueil h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.5rem, 12vw, 4.5rem);
+  line-height: 1.1;
+}
+
+.accueil__slogan {
+  max-width: 30rem;
+  margin: 1rem auto 2rem;
+  font-size: 1.15rem;
+}
+
+.accueil__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.5rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--bleu-profond);
+  text-decoration: none;
+  cursor: pointer;
+  background-color: var(--ocre);
+  border: 2px solid var(--ocre);
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover {
+  color: var(--blanc);
+  background-color: var(--bleu-profond);
+  border-color: var(--blanc);
+}
+
+.btn--clair {
+  color: var(--blanc);
+  background-color: transparent;
+  border-color: var(--blanc);
+}
+
+.btn--clair:hover {
+  color: var(--bleu-profond);
+  background-color: var(--blanc);
+}
+
+.btn--plein {
+  color: var(--blanc);
+  background-color: var(--bleu);
+  border-color: var(--bleu);
+}
+
+.btn--plein:hover {
+  background-color: var(--bleu-profond);
+  border-color: var(--bleu-profond);
+}
+
+/* ---------- Sections ---------- */
+.section {
+  max-width: 70rem;
+  padding: 3rem 1rem;
+  margin: 0 auto;
+}
+
+.section--alt {
+  max-width: none;
+  background-color: var(--bleu-pale);
+}
+
+/* Le contenu de la section alternative reste centré */
+.section--alt > * {
+  max-width: 45rem;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.section h2 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  color: var(--bleu-profond);
+}
+
+/* ---------- Carte des plats (Grid) ---------- */
+.plats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem;
+}
+
+.plat {
+  overflow: hidden;
+  background-color: var(--blanc);
+  border: 2px solid var(--bordure);
+  border-radius: 0.75rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.plat:hover {
+  border-color: var(--ocre);
+  box-shadow: 0 10px 24px rgba(15, 44, 77, 0.18);
+  transform: translateY(-6px);
+}
+
+.plat img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.plat__texte {
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.plat__texte h3 {
+  margin: 0 0 0.25rem;
+  color: var(--bleu-profond);
+}
+
+.plat__texte p {
+  margin: 0 0 0.5rem;
+  color: var(--texte-doux);
+}
+
+.plat__texte .plat__prix {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--bleu);
+}
+
+/* ---------- Formulaire de réservation ---------- */
+.formulaire {
+  max-width: 28rem;
+}
+
+.champ {
+  margin-bottom: 1rem;
+}
+
+.champ label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.champ input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  color: var(--texte);
+  background-color: var(--blanc);
+  border: 2px solid var(--bordure);
+  border-radius: 0.5rem;
+}
+
+.champ input.invalide {
+  border-color: var(--erreur);
+}
+
+.erreur {
+  min-height: 1.4rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+  color: var(--erreur);
+}
+
+.confirmation {
+  margin: 1rem 0 0;
+  font-weight: 600;
+  color: var(--succes);
+}
+
+/* ---------- Pied de page ---------- */
+.pied {
+  padding: 2rem 1rem 1rem;
+  color: var(--blanc);
+  background-color: var(--bleu-profond);
+}
+
+.pied__colonnes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.5rem;
+  max-width: 70rem;
+  margin: 0 auto;
+}
+
+.pied h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+  color: var(--ocre);
+}
+
+.pied p {
+  margin: 0.25rem 0;
+}
+
+.pied .pied__bas {
+  max-width: 70rem;
+  padding-top: 1rem;
+  margin: 1.5rem auto 0;
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.pied a {
+  color: var(--ocre);
+}
+
+/* ---------- Tablette et ordinateur : menu horizontal, hamburger caché ---------- */
+@media (min-width: 48rem) {
+  .burger {
+    display: none;
+  }
+
+  .menu,
+  .menu--ouvert {
+    display: block;
+    width: auto;
+  }
+
+  .menu__liste {
+    display: flex;
+    gap: 1.5rem;
+    padding: 0;
+  }
+
+  .menu__liste a {
+    padding: 0.4rem 0;
+    border-top: 0;
+  }
+
+  .accueil {
+    padding: 7rem 1rem;
+  }
+
+  .section {
+    padding: 4.5rem 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .plat,
+  .btn {
+    transition: none;
+  }
+
+  .plat:hover {
+    transform: none;
+  }
+}

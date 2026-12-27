@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convertisseur d'unités et de devises</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <header class="entete">
+    <h1>Convertisseur</h1>
+    <p>Longueurs, masses, températures et devises.</p>
+  </header>
+
+  <main class="appli">
+    <form class="convertisseur" id="form-convertisseur" novalidate>
+
+      <div class="champ">
+        <label for="categorie">Catégorie</label>
+        <select id="categorie" name="categorie"></select>
+      </div>
+
+      <div class="champ">
+        <label for="valeur">Valeur à convertir</label>
+        <input type="text" id="valeur" name="valeur" inputmode="decimal" autocomplete="off" aria-describedby="erreur-valeur">
+        <p class="erreur" id="erreur-valeur" role="alert"></p>
+      </div>
+
+      <div class="unites">
+        <div class="champ">
+          <label for="unite-depart">De</label>
+          <select id="unite-depart" name="unite-depart"></select>
+        </div>
+
+        <button class="btn-inverser" id="btn-inverser" type="button" aria-label="Inverser les deux unités">⇄</button>
+
+        <div class="champ">
+          <label for="unite-arrivee">Vers</label>
+          <select id="unite-arrivee" name="unite-arrivee"></select>
+        </div>
+      </div>
+
+    </form>
+
+    <!-- Résultat mis à jour à chaque saisie -->
+    <section class="resultat" aria-labelledby="titre-resultat">
+      <h2 id="titre-resultat">Résultat</h2>
+      <p class="resultat__valeur" id="resultat" role="status">Entrez une valeur pour convertir.</p>
+      <p class="resultat__note" id="note"></p>
+    </section>
+  </main>
+
+  <p class="retour"><a href="../index.html">Retour à l'accueil</a></p>
+
+</body>
+</html>

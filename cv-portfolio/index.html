@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV – Mohamed Farouk Isbai</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <header class="entete">
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="nav__marque" href="#accueil">M. F. Isbai</a>
+      <ul class="nav__liste">
+        <li><a href="#formation">Formation</a></li>
+        <li><a href="#experiences">Expériences</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="btn-theme" id="btn-theme" type="button" aria-pressed="false">Mode sombre</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Présentation -->
+    <section class="presentation" id="accueil" aria-labelledby="titre-presentation">
+      <img class="presentation__photo" src="images/photo.jpg" alt="Portrait de Mohamed Farouk Isbai" width="200" height="200">
+      <div class="presentation__texte">
+        <h1 id="titre-presentation">Mohamed Farouk Isbai</h1>
+        <p class="presentation__role">Étudiant en BIS (Groupe 2) à l'ESEN, La Manouba</p>
+        <p>
+          Je me forme au développement web front-end. J'apprends à structurer des pages avec
+          HTML5, à les mettre en forme avec CSS et à les rendre interactives avec JavaScript.
+          Je cherche à progresser par la pratique, en construisant des projets concrets.
+        </p>
+        <a class="btn" href="#contact">Me contacter</a>
+      </div>
+    </section>
+
+    <!-- Formation -->
+    <section class="bloc" id="formation" aria-labelledby="titre-formation">
+      <h2 id="titre-formation">Formation</h2>
+      <article class="element">
+        <h3>École Supérieure de l'Économie Numérique (ESEN), La Manouba</h3>
+        <p class="element__periode">Classe BIS – Groupe 2, 2026–2027</p>
+        <p>Formation dans le domaine de l'économie numérique, avec un cours de programmation web.</p>
+      </article>
+      <article class="element">
+        <h3>Cours de programmation web</h3>
+        <p class="element__periode">2026–2027</p>
+        <p>HTML5 sémantique, CSS3 (Flexbox, Grid, responsive), JavaScript (DOM, événements, localStorage), Git et GitHub Pages.</p>
+      </article>
+    </section>
+
+    <!-- Expériences -->
+    <section class="bloc" id="experiences" aria-labelledby="titre-experiences">
+      <h2 id="titre-experiences">Expériences</h2>
+      <article class="element">
+        <h3>Travaux pratiques de programmation web</h3>
+        <p class="element__periode">2026–2027, projet individuel</p>
+        <p>Réalisation de cinq mini-projets (CV, site de restaurant, to-do list, convertisseur, jeu), versionnés avec Git et déployés sur GitHub Pages.</p>
+      </article>
+    </section>
+
+    <!-- Compétences : les barres sont animées par le JavaScript -->
+    <section class="bloc" id="competences" aria-labelledby="titre-competences">
+      <h2 id="titre-competences">Compétences</h2>
+      <ul class="competences">
+        <li class="competence">
+          <span class="competence__nom">HTML5</span>
+          <div class="barre" role="img" aria-label="HTML5 : niveau 80 %">
+            <div class="barre__niveau" data-niveau="80"></div>
+          </div>
+        </li>
+        <li class="competence">
+          <span class="competence__nom">CSS3</span>
+          <div class="barre" role="img" aria-label="CSS3 : niveau 70 %">
+            <div class="barre__niveau" data-niveau="70"></div>
+          </div>
+        </li>
+        <li class="competence">
+          <span class="competence__nom">JavaScript</span>
+          <div class="barre" role="img" aria-label="JavaScript : niveau 60 %">
+            <div class="barre__niveau" data-niveau="60"></div>
+          </div>
+        </li>
+        <li class="competence">
+          <span class="competence__nom">Git et GitHub</span>
+          <div class="barre" role="img" aria-label="Git et GitHub : niveau 50 %">
+            <div class="barre__niveau" data-niveau="50"></div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Projets -->
+    <section class="bloc" id="projets" aria-labelledby="titre-projets">
+      <h2 id="titre-projets">Projets</h2>
+      <div class="projets">
+        <article class="projet">
+          <h3>Site de restaurant</h3>
+          <p>Menu hamburger, carte des plats et réservation.</p>
+          <a href="../restaurant/index.html">Voir</a>
+        </article>
+        <article class="projet">
+          <h3>To-Do List</h3>
+          <p>Tâches sauvegardées avec localStorage.</p>
+          <a href="../todo-list/index.html">Voir</a>
+        </article>
+        <article class="projet">
+          <h3>Convertisseur</h3>
+          <p>Unités et devises avec gestion des erreurs.</p>
+          <a href="../convertisseur/index.html">Voir</a>
+        </article>
+        <article class="projet">
+          <h3>Pierre – Feuille – Ciseaux</h3>
+          <p>Jeu contre l'ordinateur avec scores.</p>
+          <a href="../pierre-feuille-ciseaux/index.html">Voir</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact : validation faite par le JavaScript (novalidate) -->
+    <section class="bloc" id="contact" aria-labelledby="titre-contact">
+      <h2 id="titre-contact">Contact</h2>
+      <form class="formulaire" id="form-contact" novalidate>
+        <div class="champ">
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" name="nom" autocomplete="name" aria-describedby="erreur-nom">
+          <p class="erreur" id="erreur-nom"></p>
+        </div>
+        <div class="champ">
+          <label for="email">Adresse e-mail</label>
+          <input type="email" id="email" name="email" autocomplete="email" aria-describedby="erreur-email">
+          <p class="erreur" id="erreur-email"></p>
+        </div>
+        <div class="champ">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" aria-describedby="erreur-message"></textarea>
+          <p class="erreur" id="erreur-message"></p>
+        </div>
+        <button class="btn" type="submit">Envoyer</button>
+        <p class="confirmation" id="confirmation" role="status"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <p>Mohamed Farouk Isbai – BIS, Groupe 2 – ESEN La Manouba</p>
+    <p><a href="../index.html">Retour à l'accueil</a></p>
+  </footer>
+
+  <button class="retour-haut" id="retour-haut" type="button" aria-label="Retour en haut de la page" hidden>↑</button>
+
+</body>
+</html>

@@ -1,0 +1,370 @@
+/* ==========================================================
+   CV / Portfolio : feuille de style
+   ========================================================== */
+
+/* ---------- Thème clair (par défaut) ---------- */
+:root {
+  --fond: #edf0f4;
+  --surface: #ffffff;
+  --texte: #16233a;
+  --texte-doux: #4f5f76;
+  --bordure: #c5ceda;
+  --accent: #0f766e;
+  --accent-texte: #ffffff;
+  --erreur: #b3402a;
+  --succes: #1f7a4d;
+}
+
+/* ---------- Thème sombre (activé par le JavaScript) ---------- */
+:root[data-theme="dark"] {
+  --fond: #0f1a2b;
+  --surface: #17263c;
+  --texte: #e8eef6;
+  --texte-doux: #a9bad0;
+  --bordure: #2c3f5a;
+  --accent: #3cc2b4;
+  --accent-texte: #0f1a2b;
+  --erreur: #ff9a85;
+  --succes: #6fdc9f;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem; /* évite que le menu fixe cache les titres */
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--texte);
+  background-color: var(--fond);
+}
+
+a {
+  color: var(--accent);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Navigation ---------- */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  max-width: 60rem;
+  padding: 0.6rem 1rem;
+  margin: 0 auto;
+}
+
+.nav__marque {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.nav__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.nav__liste a {
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.nav__liste a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.btn-theme {
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  color: var(--texte);
+  cursor: pointer;
+  background-color: transparent;
+  border: 2px solid var(--bordure);
+  border-radius: 2rem;
+}
+
+.btn-theme:hover {
+  border-color: var(--accent);
+}
+
+/* ---------- Mise en page générale ---------- */
+main {
+  max-width: 60rem;
+  padding: 0 1rem 3rem;
+  margin: 0 auto;
+}
+
+.bloc {
+  padding-top: 2.5rem;
+}
+
+.bloc h2 {
+  margin: 0 0 1rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.75rem;
+}
+
+/* ---------- Présentation ---------- */
+.presentation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding-top: 2.5rem;
+  text-align: center;
+}
+
+.presentation__photo {
+  width: 11rem;
+  height: 11rem;
+  object-fit: cover;
+  border: 4px solid var(--accent);
+  border-radius: 50%;
+}
+
+.presentation h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 8vw, 3rem);
+  line-height: 1.15;
+}
+
+.presentation__role {
+  margin: 0.4rem 0 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.65rem 1.5rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent-texte);
+  text-decoration: none;
+  cursor: pointer;
+  background-color: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 0.5rem;
+}
+
+.btn:hover {
+  opacity: 0.88;
+}
+
+/* ---------- Formation et expériences ---------- */
+.element {
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  background-color: var(--surface);
+  border-left: 5px solid var(--accent);
+  border-radius: 0.25rem;
+}
+
+.element h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.element__periode {
+  margin: 0.25rem 0 0.5rem;
+  font-weight: 600;
+  color: var(--texte-doux);
+}
+
+.element p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Compétences ---------- */
+.competences {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.competence__nom {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.barre {
+  height: 0.9rem;
+  overflow: hidden;
+  background-color: var(--bordure);
+  border-radius: 1rem;
+}
+
+/* La largeur part de 0 : le JavaScript l'agrandit quand la section devient visible */
+.barre__niveau {
+  width: 0;
+  height: 100%;
+  background-color: var(--accent);
+  border-radius: 1rem;
+  transition: width 1s ease-out;
+}
+
+/* ---------- Projets ---------- */
+.projets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.projet {
+  padding: 1rem 1.25rem;
+  background-color: var(--surface);
+  border: 2px solid var(--bordure);
+  border-radius: 0.75rem;
+}
+
+.projet h3 {
+  margin: 0 0 0.25rem;
+}
+
+.projet p {
+  margin: 0 0 0.75rem;
+  color: var(--texte-doux);
+}
+
+/* ---------- Formulaire de contact ---------- */
+.formulaire {
+  max-width: 36rem;
+}
+
+.champ {
+  margin-bottom: 1rem;
+}
+
+.champ label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.champ input,
+.champ textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  color: var(--texte);
+  background-color: var(--surface);
+  border: 2px solid var(--bordure);
+  border-radius: 0.5rem;
+}
+
+.champ input.invalide,
+.champ textarea.invalide {
+  border-color: var(--erreur);
+}
+
+.erreur {
+  min-height: 1.4rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+  color: var(--erreur);
+}
+
+.confirmation {
+  margin: 1rem 0 0;
+  font-weight: 600;
+  color: var(--succes);
+}
+
+/* ---------- Pied de page ---------- */
+.pied {
+  padding: 1.25rem 1rem;
+  text-align: center;
+  color: var(--texte-doux);
+  border-top: 1px solid var(--bordure);
+}
+
+.pied p {
+  margin: 0.25rem 0;
+}
+
+/* ---------- Bouton "retour en haut" ---------- */
+.retour-haut {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.4rem;
+  color: var(--accent-texte);
+  cursor: pointer;
+  background-color: var(--accent);
+  border: 0;
+  border-radius: 50%;
+}
+
+.retour-haut[hidden] {
+  display: none;
+}
+
+/* ---------- Grands écrans ---------- */
+@media (min-width: 48rem) {
+  .presentation {
+    flex-direction: row;
+    gap: 3rem;
+    padding-top: 4rem;
+    text-align: left;
+  }
+
+  .presentation__photo {
+    width: 14rem;
+    height: 14rem;
+  }
+
+  .bloc {
+    padding-top: 3.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .barre__niveau {
+    transition: none;
+  }
+}

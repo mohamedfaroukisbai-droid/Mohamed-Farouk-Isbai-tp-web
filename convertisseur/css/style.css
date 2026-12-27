@@ -1,0 +1,197 @@
+/* ==========================================================
+   Convertisseur : feuille de style
+   ========================================================== */
+
+:root {
+  --fond: #edf0f4;
+  --surface: #ffffff;
+  --texte: #16233a;
+  --texte-doux: #4f5f76;
+  --bordure: #c5ceda;
+  --accent: #0f766e;
+  --danger: #b3402a;
+  --panneau: #16233a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--texte);
+  background-color: var(--fond);
+}
+
+select:focus-visible,
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- En-tête ---------- */
+.entete {
+  max-width: 34rem;
+  margin: 1.5rem auto 1rem;
+  text-align: center;
+}
+
+.entete h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 8vw, 2.75rem);
+}
+
+.entete p {
+  margin: 0.25rem 0 0;
+  color: var(--texte-doux);
+}
+
+/* ---------- Carte principale ---------- */
+.appli {
+  max-width: 34rem;
+  margin: 0 auto;
+  overflow: hidden;
+  background-color: var(--surface);
+  border: 2px solid var(--bordure);
+  border-radius: 1rem;
+}
+
+.convertisseur {
+  padding: 1.25rem;
+}
+
+.champ {
+  margin-bottom: 1rem;
+}
+
+.champ label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.champ input,
+.champ select {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  color: var(--texte);
+  background-color: var(--surface);
+  border: 2px solid var(--bordure);
+  border-radius: 0.5rem;
+}
+
+.champ input.invalide {
+  border-color: var(--danger);
+}
+
+.erreur {
+  min-height: 1.4rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+  color: var(--danger);
+}
+
+/* ---------- Choix des unités : De / bouton / Vers (Grid) ---------- */
+.unites {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  justify-items: stretch;
+}
+
+.btn-inverser {
+  justify-self: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  color: #ffffff;
+  cursor: pointer;
+  background-color: var(--accent);
+  border: 0;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+}
+
+.btn-inverser:hover {
+  transform: rotate(180deg);
+}
+
+/* ---------- Résultat ---------- */
+.resultat {
+  padding: 1.25rem;
+  color: #edf0f4;
+  background-color: var(--panneau);
+}
+
+.resultat h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #a9bad0;
+}
+
+.resultat__valeur {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.4rem, 6vw, 2rem);
+  overflow-wrap: anywhere;
+}
+
+.resultat__valeur.erreur-texte {
+  color: #ffb4a4;
+}
+
+.resultat__note {
+  min-height: 1.4rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  color: #a9bad0;
+}
+
+.retour {
+  margin: 1.5rem 0 0;
+  text-align: center;
+}
+
+.retour a {
+  color: var(--accent);
+}
+
+/* ---------- Grands écrans : De  ⇄  Vers sur une ligne ---------- */
+@media (min-width: 36rem) {
+  .unites {
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0.75rem;
+    align-items: start;
+  }
+
+  .btn-inverser {
+    margin-top: 1.75rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  body {
+    padding: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-inverser {
+    transition: none;
+  }
+
+  .btn-inverser:hover {
+    transform: none;
+  }
+}

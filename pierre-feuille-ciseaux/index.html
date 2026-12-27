@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pierre – Feuille – Ciseaux</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- defer : le script s'exécute une fois la page entièrement lue -->
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <header class="entete">
+    <h1>Pierre – Feuille – Ciseaux</h1>
+    <p>Le premier à 5 points gagne la partie.</p>
+  </header>
+
+  <main>
+
+    <!-- Tableau des scores -->
+    <section class="scores" aria-label="Scores">
+      <article class="score">
+        <h2>Vous</h2>
+        <p class="score__valeur" id="score-joueur">0</p>
+      </article>
+      <article class="score">
+        <h2>Ordinateur</h2>
+        <p class="score__valeur" id="score-ordi">0</p>
+      </article>
+    </section>
+
+    <!-- Zone du duel : les deux mains et le message de résultat -->
+    <section class="arene" aria-labelledby="titre-duel">
+      <h2 id="titre-duel" class="sr-only">Résultat de la manche</h2>
+      <div class="duel">
+        <p class="main-jeu" id="main-joueur" aria-hidden="true">?</p>
+        <p class="versus">contre</p>
+        <p class="main-jeu" id="main-ordi" aria-hidden="true">?</p>
+      </div>
+      <!-- role="status" : les lecteurs d'écran annoncent le résultat -->
+      <p class="message" id="message" role="status">Choisissez pierre, feuille ou ciseaux.</p>
+    </section>
+
+    <!-- Boutons de choix du joueur (data-choix lu par le JavaScript) -->
+    <section class="choix" aria-labelledby="titre-choix">
+      <h2 id="titre-choix" class="sr-only">Votre choix</h2>
+      <button class="btn-choix" type="button" data-choix="pierre">
+        <span class="btn-choix__symbole" aria-hidden="true">✊</span>
+        <span class="btn-choix__nom">Pierre</span>
+      </button>
+      <button class="btn-choix" type="button" data-choix="feuille">
+        <span class="btn-choix__symbole" aria-hidden="true">✋</span>
+        <span class="btn-choix__nom">Feuille</span>
+      </button>
+      <button class="btn-choix" type="button" data-choix="ciseaux">
+        <span class="btn-choix__symbole" aria-hidden="true">✌️</span>
+        <span class="btn-choix__nom">Ciseaux</span>
+      </button>
+    </section>
+
+    <button class="btn-rejouer" id="btn-rejouer" type="button">Rejouer</button>
+
+    <!-- Historique des manches (bonus) -->
+    <section class="historique" aria-labelledby="titre-historique">
+      <h2 id="titre-historique">Historique des manches</h2>
+      <p id="historique-vide">Aucune manche jouée pour le moment.</p>
+      <ul id="historique"></ul>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <p>TP Programmation Web – ESEN La Manouba</p>
+    <p><a href="../index.html">Retour à l'accueil</a></p>
+  </footer>
+
+</body>
+</html>

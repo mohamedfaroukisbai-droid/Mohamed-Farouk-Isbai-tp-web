@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <header class="entete">
+    <h1>Mes tâches</h1>
+    <p>Vos tâches sont sauvegardées dans ce navigateur.</p>
+  </header>
+
+  <main class="appli">
+
+    <!-- Formulaire d'ajout : Entrée ou le bouton ajoutent la tâche -->
+    <form class="ajout" id="form-ajout" novalidate>
+      <label for="champ-tache">Nouvelle tâche</label>
+      <div class="ajout__ligne">
+        <input type="text" id="champ-tache" name="tache" autocomplete="off" aria-describedby="erreur-tache">
+        <button class="btn" type="submit">Ajouter</button>
+      </div>
+      <p class="erreur" id="erreur-tache" role="alert"></p>
+    </form>
+
+    <!-- Filtres -->
+    <section class="filtres" aria-label="Filtrer les tâches">
+      <button class="filtre filtre--actif" type="button" data-filtre="toutes" aria-pressed="true">Toutes</button>
+      <button class="filtre" type="button" data-filtre="actives" aria-pressed="false">Actives</button>
+      <button class="filtre" type="button" data-filtre="terminees" aria-pressed="false">Terminées</button>
+    </section>
+
+    <!-- Liste des tâches (remplie par le JavaScript) -->
+    <section aria-labelledby="titre-liste">
+      <h2 id="titre-liste" class="sr-only">Liste des tâches</h2>
+      <ul class="liste" id="liste"></ul>
+      <p class="vide" id="vide" hidden>Aucune tâche à afficher.</p>
+    </section>
+
+    <footer class="bas">
+      <p id="compteur" role="status">0 tâche restante</p>
+      <button class="btn btn--discret" id="btn-nettoyer" type="button">Supprimer les terminées</button>
+    </footer>
+
+  </main>
+
+  <p class="retour"><a href="../index.html">Retour à l'accueil</a></p>
+
+</body>
+</html>

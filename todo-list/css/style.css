@@ -1,0 +1,287 @@
+/* ==========================================================
+   To-Do List : feuille de style
+   ========================================================== */
+
+:root {
+  --fond: #edf0f4;
+  --surface: #ffffff;
+  --texte: #16233a;
+  --texte-doux: #4f5f76;
+  --bordure: #c5ceda;
+  --accent: #3b4cb8;
+  --fait: #1f7a4d;
+  --danger: #b3402a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--texte);
+  background-color: var(--fond);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- En-tête ---------- */
+.entete {
+  max-width: 36rem;
+  margin: 1.5rem auto 1rem;
+  text-align: center;
+}
+
+.entete h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 8vw, 2.75rem);
+}
+
+.entete p {
+  margin: 0.25rem 0 0;
+  color: var(--texte-doux);
+}
+
+/* ---------- Carte principale ---------- */
+.appli {
+  max-width: 36rem;
+  padding: 1.25rem;
+  margin: 0 auto;
+  background-color: var(--surface);
+  border: 2px solid var(--bordure);
+  border-radius: 1rem;
+}
+
+/* ---------- Formulaire d'ajout ---------- */
+.ajout label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.ajout__ligne {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ajout input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  color: var(--texte);
+  background-color: var(--surface);
+  border: 2px solid var(--bordure);
+  border-radius: 0.5rem;
+}
+
+.ajout input.invalide {
+  border-color: var(--danger);
+}
+
+.erreur {
+  min-height: 1.4rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+  color: var(--danger);
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  padding: 0.65rem 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  background-color: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 0.5rem;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn--discret {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+  color: var(--texte);
+  background-color: transparent;
+  border-color: var(--bordure);
+}
+
+.btn--discret:hover {
+  border-color: var(--danger);
+  opacity: 1;
+}
+
+/* ---------- Filtres ---------- */
+.filtres {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.filtre {
+  flex: 1;
+  padding: 0.5rem;
+  font: inherit;
+  color: var(--texte);
+  cursor: pointer;
+  background-color: transparent;
+  border: 2px solid var(--bordure);
+  border-radius: 2rem;
+}
+
+.filtre:hover {
+  border-color: var(--accent);
+}
+
+.filtre--actif {
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ---------- Liste ---------- */
+.liste {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tache {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.tache__case {
+  flex-shrink: 0;
+  width: 1.3rem;
+  height: 1.3rem;
+  accent-color: var(--fait);
+  cursor: pointer;
+}
+
+.tache__texte {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Tâche terminée : texte barré et grisé */
+.tache--terminee .tache__texte {
+  color: var(--texte-doux);
+  text-decoration: line-through;
+}
+
+.tache__champ {
+  flex: 1;
+  min-width: 0;
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+  color: var(--texte);
+  background-color: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 0.4rem;
+}
+
+.tache__bouton {
+  padding: 0.3rem 0.6rem;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--texte);
+  cursor: pointer;
+  background-color: transparent;
+  border: 2px solid var(--bordure);
+  border-radius: 0.4rem;
+}
+
+.tache__bouton:hover {
+  border-color: var(--accent);
+}
+
+.tache__bouton--supprimer:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.vide {
+  padding: 1rem 0;
+  margin: 0;
+  text-align: center;
+  color: var(--texte-doux);
+}
+
+/* ---------- Bas de carte ---------- */
+.bas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 1rem;
+}
+
+.bas p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.retour {
+  margin: 1.5rem 0 0;
+  text-align: center;
+}
+
+.retour a {
+  color: var(--accent);
+}
+
+/* ---------- Petits écrans : boutons de tâche sous le texte ---------- */
+@media (max-width: 30rem) {
+  .tache {
+    flex-wrap: wrap;
+  }
+
+  .tache__texte,
+  .tache__champ {
+    flex-basis: calc(100% - 2rem);
+  }
+}
+
+@media (min-width: 48rem) {
+  body {
+    padding: 2rem;
+  }
+
+  .appli {
+    padding: 1.75rem;
+  }
+}
